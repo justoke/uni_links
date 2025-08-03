@@ -1,3 +1,9 @@
+plugins {
+    id 'com.android.application'
+    id 'kotlin-android'
+    id 'dev.flutter.flutter-gradle-plugin'
+}
+
 def localProperties = new Properties()
 def localPropertiesFile = rootProject.file('local.properties')
 if (localPropertiesFile.exists()) {
@@ -11,32 +17,40 @@ if (flutterRoot == null) {
     throw new GradleException("Flutter SDK not found. Define location with flutter.sdk in the local.properties file.")
 }
 
-apply plugin: 'com.android.application'
-apply from: "$flutterRoot/packages/flutter_tools/gradle/flutter.gradle"
-
 android {
-    compileSdkVersion 28
+    compileSdk 35
+    namespace 'name.avioli.unilinks.example'
 
-    lintOptions {
-        disable 'InvalidPackage'
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.example.unilinksexample"
-        minSdkVersion 16
-        targetSdkVersion 28
+        applicationId "name.avioli.unilinks.example"
+        minSdk 21
+        targetSdk 35
         versionCode 1
         versionName "1.0"
+        multiDexEnabled true
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
             signingConfig signingConfigs.debug
+            minifyEnabled false
+            shrinkResources false
         }
+    }
+
+    lint {
+        disable 'InvalidPackage'
+        disable 'PropertyEscape'
     }
 }
 
@@ -45,7 +59,28 @@ flutter {
 }
 
 dependencies {
-    testImplementation 'junit:junit:4.12'
-    androidTestImplementation 'androidx.test:runner:1.1.1'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.1.1'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.9.0'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    //implementation 'io.flutter:flutter_embedding_release:1.0.0-8fb9e2a1701b785c3353fce1f3581bb1afddc4e0'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven {
+        url "$flutterRoot/bin/cache/artifacts/engine/android-arm64-release/maven"
+    }
+    maven {
+        url "$flutterRoot/bin/cache/artifacts/engine/android-arm-release/maven"
+    }
+    maven {
+        url "$flutterRoot/bin/cache/artifacts/engine/android-x64-release/maven"
+    }
+    maven {
+        url "https://artifact.bytedance.com/repository/Volcengine/"
+    }
 }

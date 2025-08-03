@@ -1,1 +1,14 @@
-rootProject.name = 'uni_links'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven {
+            // Use FLUTTER_HOME env var or local.properties for Flutter SDK path
+            url "${System.getenv('FLUTTER_HOME') ?: new Properties().tap { file('local.properties').withInputStream { load(it) } }.getProperty('flutter.sdk')}/bin/cache/artifacts/gradle_plugin"
+        }
+    }
+}
+
+rootProject.name = 'uni_links_example'
+include ":app"

@@ -34,3 +34,6 @@ build/
 
 example/android/app/bin/
 doc/
+# CMake and Ninja build artifacts
+android/app/.cxx/
+uni_links/example/android/app/.cxx/
