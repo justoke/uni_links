@@ -1,3 +1,9 @@
+## [0.5.2] - 2026-11-21
+
+* Android compileSdk/targetSdk 36, minSdk 24.
+* Gradle 9.5.0, Android Gradle Plugin 9.3.1, Kotlin 2.4.20, Java 17.
+* Migrated Android builds to Kotlin DSL and the Flutter Gradle Plugin.
+
 ## [0.5.1] - 2021-04-28
 
 * Add the `getLinksStream()` and `getUriLinksStream()` methods back (flagged as deprecated) since they were removed.
